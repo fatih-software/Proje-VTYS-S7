@@ -65,9 +65,9 @@ Proje-VTYS-S7/
 
 | Üye | Ad Soyad / GitHub | Sorumlu Olduğu Bileşenler |
 | :--- | :--- | :--- |
-| **Üye 1** | *(Eklenecek)* | Ç1 (İş kuralları & izlenebilirlik), Ç2 (ER/EER), Ç3 (7 adımlı dönüşüm), Ç5 (`V1__sema.sql`, `V2__kisitlar.sql`), **Modül M2** (Eşzamanlılık), Karar Günlüğü (4+ kayıt) |
+| **Üye 1** | **`berkantaydn`** | Ç1 (İş kuralları & izlenebilirlik), Ç2 (ER/EER), Ç3 (7 adımlı dönüşüm), Ç5 (`V1__sema.sql`, `V2__kisitlar.sql`), **Modül M2** (Eşzamanlılık), Karar Günlüğü (4+ kayıt) |
 | **Üye 2** | **Fatih Ulupınar (`fatih-software`)** | Ç4 (Normalizasyon & BCNF + Fatura ayrıştırması), Ç6 (`V3__veri.sql` + veri üretim betiği), Ç8 (`V4__gorunumler.sql`, `V5__fonksiyon_tetikleyici.sql`), Ç9 (Çok adımlı transaction & `tests/kural_testleri.sql`), `docs/yz_beyani.md`, Karar Günlüğü (3+ kayıt) |
-| **Üye 3** | *(Eklenecek)* | Ç7 (`sorgular/Q01`–`Q15` + ilk 10 satır çıktıları + ER yolları), Ç8 (Somutlaştırılmış görünüm ve yenileme), **Modül M5** (Yıldız şema, artımlı `MERGE` ETL, 8 analitik rapor), Karar Günlüğü (3+ kayıt) |
+| **Üye 3** | **Nilay Sezin Yalçın (`nilaysezinyalcin-collab`)** | Ç7 (`sorgular/Q01`–`Q15` + ilk 10 satır çıktıları + ER yolları), Ç8 (Somutlaştırılmış görünüm ve yenileme), **Modül M5** (Yıldız şema, artımlı `MERGE` ETL, 8 analitik rapor), Karar Günlüğü (3+ kayıt) |
 
 ---
 
