@@ -30,3 +30,18 @@
 - **Bedeli:** `rezervasyon_odasi` tablosunda iki sütunlu FK (`tesis_id`, `oda_no`) taşınır; ancak sorgularda tesis bazlı filtreleme join gerektirmeden hızlanır.
 - **Yazan:** Üye 2 (Fatih Ulupınar)
 
+## KG-05 · 2026-12-24 · `rezervasyon_odasi.konaklama_tutari` ve `fatura.genel_toplam` türetilmiş alanlarının saklanması
+- **Seçenekler:** Her sorguda anlık hesaplama (tam normalizasyon), İşlem anında saklama + tetikleyici koruması
+- **Seçilen:** İşlem anında saklama + `tg_rezervasyon_odasi_denetim` ve `sp_yeni_rezervasyon_olustur` ile tutarlılık koruması
+- **Gerekçe:** Sezon fiyatları veya ek hizmet birim fiyatları yıl içinde değiştiğinde geçmiş rezervasyon ve fatura tutarları değişmemelidir (tarihsel fiyat anlık görüntüsü).
+- **Bedeli:** Fiyat güncelleme kurallarının mutlaka tetikleyici/prosedür üzerinden geçmesi gerekir; doğrudan SQL manipülasyonları `tg_rezervasyon_odasi_denetim` tarafından yeniden hesaplanarak korunur.
+- **Yazan:** Üye 2 (Fatih Ulupınar)
+
+## KG-06 · 2026-12-24 · Özel SQLSTATE (`IK0xx`) ve `TF000` kural testi standardı
+- **Seçenekler:** Varsayılan `P0001` (`raise_exception`), Kurala özel 5 karakterli SQLSTATE (`IK003`–`IK016`) + test başarısızlık kodu `TF000`
+- **Seçilen:** Kurala özel SQLSTATE (`IK0xx`) + `TF000`
+- **Gerekçe:** Varsayılan `P0001` kullanıldığında olumsuz testler başka bir tetikleyici hatasını da yanlışlıkla "geçti" sayabilmektedir. Kurala özel kodlarla her olumsuz test yalnızca hedeflediği kuralı yakalar.
+- **Bedeli:** Tüm yeni tetikleyicilerin hata kodları `V5__fonksiyon_tetikleyici.sql` başlığında ve `kural_izlenebilirlik.md` tablosunda belgelenmelidir.
+- **Yazan:** Üye 2 (Fatih Ulupınar)
+
+
