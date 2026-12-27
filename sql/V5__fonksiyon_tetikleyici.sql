@@ -171,8 +171,8 @@ CREATE OR REPLACE PROCEDURE sp_yeni_rezervasyon_olustur(
     IN  p_cocuk_7_12       INTEGER DEFAULT 0,
     IN  p_hizmet_id        INTEGER DEFAULT NULL,
     IN  p_hizmet_adet      INTEGER DEFAULT 1,
-    OUT o_rezervasyon_id   INTEGER,
-    OUT o_fatura_id        INTEGER
+    INOUT o_rezervasyon_id INTEGER DEFAULT NULL,
+    INOUT o_fatura_id      INTEGER DEFAULT NULL
 )
 LANGUAGE plpgsql
 AS $$

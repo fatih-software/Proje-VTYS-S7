@@ -44,4 +44,37 @@
 - **Bedeli:** Tüm yeni tetikleyicilerin hata kodları `V5__fonksiyon_tetikleyici.sql` başlığında ve `kural_izlenebilirlik.md` tablosunda belgelenmelidir.
 - **Yazan:** Üye 2 (Fatih Ulupınar)
 
+## KG-07 · 2026-12-27 · Rezervasyon, fatura ve ödeme FK'lerinde ON DELETE RESTRICT
+- **Seçenekler:** RESTRICT, CASCADE, SET NULL
+- **Seçilen:** RESTRICT (`fk_rezervasyon_odasi_rezervasyon`, `fk_fatura_rezervasyon`, `fk_odeme_fatura`, `fk_rezervasyon_ana` vb.; tesise bağlı tanımlarda da aynı)
+- **Gerekçe:** Bu sistemde rezervasyon silinmez, `durum = 'IPTAL'` yapılır; tesis de silinmez, `aktif_mi = false` yapılır. CASCADE olsaydı yanlışlıkla silinen bir rezervasyon faturasını ve ödemelerini de götürürdü.
+- **Bedeli:** Hatalı açılmış bir kaydı gerçekten silmek için önce ona bağlı satırlar elle silinmelidir.
+- **Yazan:** Üye 1 (berkantaydn)
 
+## KG-08 · 2026-12-27 · Alt tip, telefon ve sezon fiyatında ON DELETE CASCADE
+- **Seçenekler:** RESTRICT, CASCADE
+- **Seçilen:** CASCADE (`fk_bireysel_misafir_misafir`, `fk_acente_misafir`, `fk_misafir_telefon_misafir`, `fk_sezon_fiyati_sezon`, `fk_sezon_fiyati_oda_tipi`)
+- **Gerekçe:** Bu satırların sahibi olmadan anlamı yoktur: misafiri olmayan telefon ya da sezonu olmayan fiyat işe yaramaz. Rezervasyonu olan misafir ise `fk_rezervasyon_misafir` RESTRICT olduğu için zaten silinemez.
+- **Bedeli:** Yanlışlıkla silinen bir sezon tüm fiyatlarını da götürür. Geçmiş konaklama tutarları `rezervasyon_odasi` içinde saklandığı için etkilenmez.
+- **Yazan:** Üye 1 (berkantaydn)
+
+## KG-09 · 2026-12-27 · Personel silinince rezervasyonda SET NULL, ödemede RESTRICT
+- **Seçenekler:** İkisinde de RESTRICT, ikisinde de SET NULL, ayrı eylemler
+- **Seçilen:** `fk_rezervasyon_personel` için SET NULL, `fk_odeme_personel` için RESTRICT
+- **Gerekçe:** Rezervasyon personelsiz de var olabilir (`personel_id` boş bırakılabilir). Ödemede ise parayı kimin aldığı mali bilgidir, kaybolmamalıdır.
+- **Bedeli:** Silinen personelin rezervasyonlarını kimin açtığı ana tabloda görünmez; eski değer yalnız `denetim_gunlugu` tablosunda kalır.
+- **Yazan:** Üye 1 (berkantaydn)
+
+## KG-10 · 2026-12-27 · Oda tipinin aynı tesisten olması için bileşik FK
+- **Seçenekler:** Tek sütunlu FK `(oda_tipi_id)`, tetikleyici, bileşik FK `(tesis_id, oda_tipi_id)`
+- **Seçilen:** Bileşik FK `fk_oda_oda_tipi`
+- **Gerekçe:** Tek sütunlu FK, A otelinin odasına B otelinin oda tipinin verilmesine izin verirdi; o zaman kapasite ve fiyat yanlış otelden gelirdi. Bildirimsel kısıt tetikleyiciden daha basit ve güvenlidir.
+- **Bedeli:** `oda_tipi_id` zaten benzersizken, FK'ye hedef olsun diye `oda_tipi` üzerinde fazladan `uq_oda_tipi_tesis` indeksi tutulur.
+- **Yazan:** Üye 1 (berkantaydn)
+
+## KG-11 · 2026-12-27 · ER/EER diyagramında Crow's Foot gösterimi
+- **Seçenekler:** Chen, Crow's Foot
+- **Seçilen:** Crow's Foot; M:N ilişkilerin nitelikleri ilişkiye bağlı ayrı kutuda, uzmanlaşma EER'deki "d" dairesiyle gösterildi
+- **Gerekçe:** Modelde 12 varlık ve 70'ten fazla nitelik var. Chen'de her nitelik ayrı bir oval olur ve diyagram tek sayfada okunmaz. Crow's Foot'ta nitelikler kutunun içinde listelenir, uçtaki simge en az ve en çok sayıyı birlikte gösterir.
+- **Bedeli:** Crow's Foot'ta zayıf varlık, bileşik ve çok değerli nitelik için standart bir simge yoktur. Bunlar için çift çerçeve, girintili liste ve { } kullanıldı, anlamları diyagramın açıklama kutusuna yazıldı.
+- **Yazan:** Üye 1 (berkantaydn)
