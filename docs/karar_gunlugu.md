@@ -78,3 +78,10 @@
 - **Gerekçe:** Modelde 12 varlık ve 70'ten fazla nitelik var. Chen'de her nitelik ayrı bir oval olur ve diyagram tek sayfada okunmaz. Crow's Foot'ta nitelikler kutunun içinde listelenir, uçtaki simge en az ve en çok sayıyı birlikte gösterir.
 - **Bedeli:** Crow's Foot'ta zayıf varlık, bileşik ve çok değerli nitelik için standart bir simge yoktur. Bunlar için çift çerçeve, girintili liste ve { } kullanıldı, anlamları diyagramın açıklama kutusuna yazıldı.
 - **Yazan:** Üye 1 (berkantaydn)
+
+## KG-12 · 2026-12-27 · Oda satışında kilitleme ve yalıtım düzeyi
+- **Seçenekler:** Yalnız EXCLUDE kısıtı, READ COMMITTED + `SELECT … FOR UPDATE`, SERIALIZABLE + yeniden deneme
+- **Seçilen:** EXCLUDE kısıtı son güvence, uygulamada READ COMMITTED + oda satırında `FOR UPDATE`; birden çok oda `ORDER BY tesis_id, oda_no` sırasıyla kilitlenir
+- **Gerekçe:** 20 istemcili testte üç yöntem de çift satışı önledi. Karışık yükte `FOR UPDATE` 234 ms, SERIALIZABLE 897 ms ve 355 yeniden deneme sürdü. `FOR UPDATE` ile kullanıcı kısıt hatası yerine doğrudan "oda dolu" cevabı alır. Sıralı kilitleme deadlock'u önler.
+- **Bedeli:** Aynı odayı isteyenler birbirini bekler. Her geliştirici kilidi kontrolden önce ve doğru sırayla almayı bilmek zorundadır; unutursa yalnız EXCLUDE kısıtı korur.
+- **Yazan:** Üye 1 (berkantaydn)
