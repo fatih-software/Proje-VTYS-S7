@@ -85,3 +85,25 @@
 - **Gerekçe:** 20 istemcili testte üç yöntem de çift satışı önledi. Karışık yükte `FOR UPDATE` 234 ms, SERIALIZABLE 897 ms ve 355 yeniden deneme sürdü. `FOR UPDATE` ile kullanıcı kısıt hatası yerine doğrudan "oda dolu" cevabı alır. Sıralı kilitleme deadlock'u önler.
 - **Bedeli:** Aynı odayı isteyenler birbirini bekler. Her geliştirici kilidi kontrolden önce ve doğru sırayla almayı bilmek zorundadır; unutursa yalnız EXCLUDE kısıtı korur.
 - **Yazan:** Üye 1 (berkantaydn)
+
+## KG-13 · 2026-12-30 · M5 yıldız şema olgu tablosu için tane düzeyi (grain) seçimi
+- **Seçenekler:** Rezervasyon başlığı (`rezervasyon_id`), Oda rezervasyon satırı (`rezervasyon_odasi_id`), Günlük oda-gece satırı
+- **Seçilen:** Oda rezervasyon satırı (`rezervasyon_odasi_id`)
+- **Gerekçe:** Bir rezervasyon birden çok oda içerebilir; başlık düzeyinde oda tipi ve kapasite analizi kaybolurdu. Günlük genişletme ise `1.150` satırı 3–4 kat büyütüp ek hizmet/ceza paylaştırmasını karmaşıklaştırırdı. `rezervasyon_odasi_id` düzeyi hem oda tipi/tesis kırılımını hem de `gece_sayisi`, `konaklama_tutari`, `hizmet_payi` ve `ceza_tutari` ölçütlerini eksiksiz taşır.
+- **Bedeli:** Birden fazla sezonu kesen çok geceli konaklamalar olgu tablosunda giriş tarihinin sezonuna (`sezon_id`) bağlanır; tam gece-bazlı sezon geçişi analizi gerektiğinde OLTP `Q03` sorgusu kullanılır.
+- **Yazan:** Üye 2 (Fatih Ulupınar — Üye 3 M5 teslimatı kapsamında)
+
+## KG-14 · 2026-12-30 · Analitik katman için ayrı `dw` şeması ve `MERGE` artımlı ETL
+- **Seçenekler:** `public` şemasında özet tablolar + `TRUNCATE/INSERT`, Ayrı `dw` şeması + `MERGE INTO` artımlı yükleme
+- **Seçilen:** Ayrı `dw` şeması (`sql/V6__m5_yildiz_sema.sql`) + `dw.sp_m5_artimli_yukle()` (`MERGE`)
+- **Gerekçe:** İşlemsel tablolar ile analitik tabloları ad alanı düzeyinde ayırmak yetki yönetimini ve bakım kolaylığını artırır. `MERGE` ile yalnızca yeni eklenen veya durumu/tutarı değişen satırlar güncellendiği için artımlı yükleme idempotenttir ve tekrar eden satır riskini ortadan kaldırır.
+- **Bedeli:** `V1`–`V5` K2 göç kuralı gereği dondurulduğu için yıldız şema yeni bir göç dosyası (`V6__m5_yildiz_sema.sql`) olarak eklenmiş ve `kur.sql` zincirine bağlanmıştır.
+- **Yazan:** Üye 2 (Fatih Ulupınar — Üye 3 M5 teslimatı kapsamında)
+
+## KG-15 · 2026-12-30 · Anti-join'de `NOT EXISTS` ve somutlaştırılmış görünümlerde `CONCURRENTLY` yenileme
+- **Seçenekler:** Anti-join için `NOT IN` vs `NOT EXISTS`; MV yenileme için standart `REFRESH` vs `REFRESH CONCURRENTLY`
+- **Seçilen:** Tüm anti-join ve bölme sorgularında (`Q04`, `Q10`) `NOT EXISTS`; `dw.mv_aylik_il_ozet` ve `mv_tesis_aylik_doluluk` için benzersiz indeks + `REFRESH MATERIALIZED VIEW CONCURRENTLY`
+- **Gerekçe:** Alt sorgu `NULL` döndürdüğünde `NOT IN` boş sonuç üretir (üç değerli mantık tuzağı); `NOT EXISTS` NULL-güvenlidir. `CONCURRENTLY` ise yenileme sırasında rapor panelindeki okuma sorgularını `ACCESS EXCLUSIVE` kilidiyle bloklamaz.
+- **Bedeli:** `CONCURRENTLY` için her somutlaştırılmış görünüm üzerinde fazladan bir `UNIQUE INDEX` tanımlanması gerekir ve yenileme süresi standart `REFRESH`'e göre hafifçe uzar.
+- **Yazan:** Üye 2 (Fatih Ulupınar — Üye 3 Ç7/M5 teslimatı kapsamında)
+
