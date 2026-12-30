@@ -1,0 +1,164 @@
+=== R1: ROLLUP (Yil -> Il -> Tesis Turu) ===
+ yil  |    il     | tesis_turu | aktif_konaklama | toplam_gece | toplam_gelir 
+------+-----------+------------+-----------------+-------------+--------------
+ 2025 | Muğla     | TUM TURLER |              80 |         237 |   1889189.60
+ 2025 | Nevşehir  | BUTIK      |              58 |         182 |   1531662.65
+ 2025 | Nevşehir  | TUM TURLER |              58 |         182 |   1531662.65
+ 2025 | İzmir     | TUM TURLER |              53 |         160 |   1281690.39
+ 2025 | Muğla     | OTEL       |              49 |         141 |   1201117.55
+ 2025 | Trabzon   | TUM TURLER |              49 |         163 |   1131744.30
+ 2025 | Antalya   | TUM TURLER |              37 |         126 |    899070.09
+ 2025 | İstanbul  | TUM TURLER |              37 |         117 |    861125.34
+ 2025 | İzmir     | PANSIYON   |              35 |         108 |    838820.64
+ 2025 | Balıkesir | TUM TURLER |              29 |          98 |    803452.08
+ 2025 | Balıkesir | BUTIK      |              29 |          98 |    803452.08
+ 2025 | Çanakkale | TUM TURLER |              31 |          98 |    700409.10
+ 2025 | Çanakkale | PANSIYON   |              31 |          98 |    700409.10
+ 2025 | Muğla     | PANSIYON   |              31 |          96 |    688072.05
+ 2025 | Sakarya   | OTEL       |              26 |          70 |    606759.75
+(15 rows)
+
+=== R2: GROUPING SETS (Mevsim x Oda Tipi x Misafir Turu) ===
+  mevsim  |    oda_tipi     |  misafir_turu  | konaklama_adedi | ort_gelir | toplam_gelir 
+----------+-----------------+----------------+-----------------+-----------+--------------
+ Yaz      | Suit Oda        | TUM MISAFIRLER |             111 |  44075.20 |   4892347.00
+ Yaz      | Aile Odası      | TUM MISAFIRLER |             175 |  27469.41 |   4807146.80
+ Yaz      | Standart Oda    | TUM MISAFIRLER |             176 |  18815.89 |   3311596.18
+ İlkbahar | Suit Oda        | TUM MISAFIRLER |              73 |  32502.87 |   2372709.80
+ Sonbahar | Suit Oda        | TUM MISAFIRLER |              66 |  31441.16 |   2075116.60
+ Sonbahar | Aile Odası      | TUM MISAFIRLER |              84 |  21642.05 |   1817932.40
+ İlkbahar | Aile Odası      | TUM MISAFIRLER |              61 |  24259.61 |   1479836.20
+ Kış      | Suit Oda        | TUM MISAFIRLER |              37 |  33534.54 |   1240777.90
+ İlkbahar | Standart Oda    | TUM MISAFIRLER |              72 |  16500.39 |   1188027.88
+ Sonbahar | Standart Oda    | TUM MISAFIRLER |              79 |  14501.13 |   1145589.25
+ Kış      | Aile Odası      | TUM MISAFIRLER |              48 |  17628.23 |    846155.20
+ Kış      | Standart Oda    | TUM MISAFIRLER |              43 |  13354.48 |    574242.77
+ Yaz      | TUM ODA TIPLERI | TUM MISAFIRLER |             462 |  28162.53 |  13011089.98
+ İlkbahar | TUM ODA TIPLERI | TUM MISAFIRLER |             206 |  24468.81 |   5040573.88
+ Sonbahar | TUM ODA TIPLERI | TUM MISAFIRLER |             229 |  22002.79 |   5038638.25
+(15 rows)
+
+=== R3: 3 Aylik Hareketli Ortalama ===
+ yil  | ay | ay_adi  | oda_gece | aylik_gelir | hareketli_ort_3ay 
+------+----+---------+----------+-------------+-------------------
+ 2025 |  1 | Ocak    |       60 |   239835.00 |         239835.00
+ 2025 |  2 | Şubat   |       43 |   283358.00 |         261596.50
+ 2025 |  3 | Mart    |       67 |   379949.00 |         301047.33
+ 2025 |  4 | Nisan   |      116 |   764188.00 |         475831.67
+ 2025 |  5 | Mayıs   |      191 |  1743874.83 |         962670.61
+ 2025 |  6 | Haziran |      203 |  1729977.79 |        1412680.21
+ 2025 |  7 | Temmuz  |      194 |  1555915.39 |        1676589.34
+ 2025 |  8 | Ağustos |      186 |  1742926.50 |        1676273.23
+ 2025 |  9 | Eylül   |      160 |  1368590.75 |        1555810.88
+ 2025 | 10 | Ekim    |       73 |   446695.50 |        1186070.92
+ 2025 | 11 | Kasım   |       77 |   451383.40 |         755556.55
+ 2025 | 12 | Aralık  |       82 |   485836.15 |         461305.02
+ 2026 |  1 | Ocak    |       60 |   292694.70 |         409971.42
+ 2026 |  2 | Şubat   |       70 |   450832.75 |         409787.87
+ 2026 |  3 | Mart    |       56 |   344218.35 |         362581.93
+(15 rows)
+
+=== R4a: Oda Tipi Bazinda Medyan (P50), P75 ve P90 Yuzdelikleri ===
+ oda_tipi_adi |  n  | ortalama | medyan_p50 |   p75    |   p90    
+--------------+-----+----------+------------+----------+----------
+ Suit Oda     | 287 | 36867.43 |   32170.00 | 46972.90 | 67987.08
+ Aile Odası   | 368 | 24323.56 |   21359.80 | 30791.70 | 41988.72
+ Standart Oda | 370 | 16809.34 |   14609.25 | 21148.13 | 29979.65
+(3 rows)
+
+=== R4b: Tesislerin Gelir Ceyreklik Dagilimi (NTILE 4) ===
+        tesis_adi         |    il     | toplam_gelir | gelir_dilimi_1_en_yuksek 
+--------------------------+-----------+--------------+--------------------------
+ Kapadokya Kaya Suit      | Nevşehir  |   1742420.25 |                        1
+ Cunda Zeytin Butik       | Balıkesir |   1692936.98 |                        1
+ Urla Bağ Pansiyon        | İzmir     |   1683073.99 |                        1
+ Alaçatı Taş Konak        | İzmir     |   1635515.35 |                        1
+ Göreme Vadi Butik        | Nevşehir  |   1631137.65 |                        1
+ Sapanca Doğa Resort      | Sakarya   |   1435541.55 |                        2
+ Uzungöl Sedir Pansiyon   | Trabzon   |   1409010.60 |                        2
+ Marmaris Liman Pansiyon  | Muğla     |   1373672.25 |                        2
+ Uludağ Zirve Otel        | Bursa     |   1371127.01 |                        2
+ Bozcaada Rüzgar Pansiyon | Çanakkale |   1371002.10 |                        2
+ Pera Saray Otel          | İstanbul  |   1242063.39 |                        3
+ Ayder Bulut Pansiyon     | Rize      |   1199661.80 |                        3
+(12 rows)
+
+=== R5: Ceyreklik Misafir Kohort ve Tutma (Retention) Analizi ===
+ kohort  | ceyrek_farki | aktif_misafir | kohort_boyutu | tutma_orani_yuzde 
+---------+--------------+---------------+---------------+-------------------
+ 2025-Q1 |            0 |            55 |            55 |             100.0
+ 2025-Q1 |            1 |            40 |            55 |              72.7
+ 2025-Q1 |            2 |            41 |            55 |              74.5
+ 2025-Q1 |            3 |            27 |            55 |              49.1
+ 2025-Q1 |            4 |            18 |            55 |              32.7
+ 2025-Q2 |            0 |            58 |            58 |             100.0
+ 2025-Q2 |            1 |            46 |            58 |              79.3
+ 2025-Q2 |            2 |            24 |            58 |              41.4
+ 2025-Q2 |            3 |            20 |            58 |              34.5
+ 2025-Q2 |            4 |            35 |            58 |              60.3
+ 2025-Q3 |            0 |            19 |            19 |             100.0
+ 2025-Q3 |            1 |             5 |            19 |              26.3
+ 2025-Q3 |            2 |             5 |            19 |              26.3
+ 2025-Q3 |            3 |            13 |            19 |              68.4
+ 2025-Q3 |            4 |            16 |            19 |              84.2
+(15 rows)
+
+=== R6: Donem Karsilastirmasi (LAG — 2025 vs 2026 Ayni Ay YoY) ===
+ ay | ay_adi  | yil  | oda_gece | toplam_gelir | onceki_yil_gelir | yoy_buyume_yuzde 
+----+---------+------+----------+--------------+------------------+------------------
+  1 | Ocak    | 2026 |       60 |    292694.70 |        239835.00 |            22.04
+  2 | Şubat   | 2026 |       70 |    450832.75 |        283358.00 |            59.10
+  3 | Mart    | 2026 |       56 |    344218.35 |        379949.00 |            -9.40
+  4 | Nisan   | 2026 |       99 |    599271.30 |        764188.00 |           -21.58
+  5 | Mayıs   | 2026 |      125 |   1209072.40 |       1743874.83 |           -30.67
+  6 | Haziran | 2026 |      257 |   2418098.60 |       1729977.79 |            39.78
+  7 | Temmuz  | 2026 |      351 |   3199632.70 |       1555915.39 |           105.64
+  8 | Ağustos | 2026 |      265 |   2364539.00 |       1742926.50 |            35.66
+  9 | Eylül   | 2026 |      150 |   1431360.60 |       1368590.75 |             4.59
+ 10 | Ekim    | 2026 |      111 |    767163.25 |        446695.50 |            71.74
+ 11 | Kasım   | 2026 |       89 |    573444.75 |        451383.40 |            27.04
+ 12 | Aralık  | 2026 |      118 |    908619.27 |        485836.15 |            87.02
+(12 rows)
+
+=== R7: Her Mevsimde En Yuksek Gelirli Ilk 3 Tesis ===
+  mevsim  | sira |        tesis_adi        |    il     | oda_gece | toplam_gelir 
+----------+------+-------------------------+-----------+----------+--------------
+ Kış      |    1 | Alaçatı Taş Konak       | İzmir     |       30 |    255902.90
+ Kış      |    2 | Ölüdeniz Panorama Otel  | Muğla     |       23 |    207577.30
+ Kış      |    3 | Marmaris Liman Pansiyon | Muğla     |       34 |    199963.80
+ Sonbahar |    1 | Urla Bağ Pansiyon       | İzmir     |       59 |    417922.35
+ Sonbahar |    2 | Karadeniz İncisi Otel   | Trabzon   |       42 |    327527.60
+ Sonbahar |    3 | Uzungöl Sedir Pansiyon  | Trabzon   |       41 |    324754.50
+ Yaz      |    1 | Göreme Vadi Butik       | Nevşehir  |      100 |    997371.15
+ Yaz      |    2 | Urla Bağ Pansiyon       | İzmir     |      107 |    994557.09
+ Yaz      |    3 | Cunda Zeytin Butik      | Balıkesir |      102 |    919810.95
+ İlkbahar |    1 | Kapadokya Kaya Suit     | Nevşehir  |       67 |    620226.00
+ İlkbahar |    2 | Uludağ Zirve Otel       | Bursa     |       50 |    435256.75
+ İlkbahar |    3 | Alaçatı Taş Konak       | İzmir     |       46 |    377773.35
+(12 rows)
+
+=== R8a: Misafir Turu ve Tesis Turu Bazinda Iptal & Ceza Analizi ===
+ misafir_turu | tesis_turu | toplam_kayit | iptal_sayisi | iptal_orani_yuzde | toplam_ceza_geliri | net_toplam_gelir 
+--------------+------------+--------------+--------------+-------------------+--------------------+------------------
+ ACENTE       | OTEL       |           54 |            7 |             12.96 |           18754.20 |       1211433.74
+ ACENTE       | PANSIYON   |           48 |            6 |             12.50 |               0.00 |       1012958.95
+ ACENTE       | BUTIK      |           48 |            6 |             12.50 |            4633.20 |       1221418.05
+ BIREYSEL     | OTEL       |          400 |           50 |             12.50 |          148927.95 |       8805986.93
+ BIREYSEL     | BUTIK      |          321 |           32 |              9.97 |           82412.70 |       7730946.57
+ BIREYSEL     | PANSIYON   |          279 |           24 |              8.60 |           83074.35 |       6106536.14
+(6 rows)
+
+=== R8b: Somutlastirilmis Gorunum (dw.mv_aylik_il_ozet) Panel Sorgusu ===
+ yil  |    il     | aktif_rez | iptal_rez | oda_gece | toplam_gelir 
+------+-----------+-----------+-----------+----------+--------------
+ 2026 | İzmir     |        75 |         6 |      248 |   2052202.55
+ 2026 | Muğla     |        68 |        14 |      206 |   1863189.60
+ 2026 | Nevşehir  |        62 |         7 |      192 |   1853969.65
+ 2026 | İstanbul  |        57 |         5 |      182 |   1517984.85
+ 2026 | Trabzon   |        54 |         8 |      186 |   1483419.80
+ 2026 | Antalya   |        59 |         6 |      185 |   1339637.00
+ 2026 | Bursa     |        30 |         7 |       99 |    902299.00
+ 2026 | Balıkesir |        34 |         3 |      107 |    889484.90
+ 2026 | Sakarya   |        31 |         3 |       89 |    835029.60
+ 2026 | Rize      |        32 |         2 |       90 |    705303.80
+(10 rows)

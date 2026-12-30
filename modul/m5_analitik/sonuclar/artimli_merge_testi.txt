@@ -1,0 +1,26 @@
+BEGIN
+ etl_oncesi_olgu_sayisi 
+------------------------
+                   1150
+(1 row)
+
+DO
+CALL
+ etl_sonrasi_olgu_sayisi 
+-------------------------
+                    1151
+(1 row)
+
+ rezervasyon_odasi_id | rezervasyon_kodu | giris_tarihi |       tesis_adi       | oda_durumu | toplam_gelir 
+----------------------+------------------+--------------+-----------------------+------------+--------------
+                 1165 | M5-ETL-TEST-01   | 2026-12-01   | Şavşat Yayla Pansiyon | AKTIF      |     12262.50
+(1 row)
+
+DO
+CALL
+ rezervasyon_odasi_id | rezervasyon_kodu | rezervasyon_durumu | oda_durumu | konaklama_tutari | ceza_tutari | toplam_gelir 
+----------------------+------------------+--------------------+------------+------------------+-------------+--------------
+                 1165 | M5-ETL-TEST-01   | IPTAL              | IPTAL      |             0.00 |     4087.50 |      4087.50
+(1 row)
+
+ROLLBACK

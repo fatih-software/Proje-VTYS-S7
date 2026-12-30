@@ -41,7 +41,8 @@ Proje-VTYS-S7/
 │   ├── V2__kisitlar.sql               # PK/FK/UQ/CK/EXCLUDE kısıtları (Üye 1)
 │   ├── V3__veri.sql                   # Sentetik veri: 20+ ana, 1000+ hareket (Üye 2)
 │   ├── V4__gorunumler.sql             # Görünümler + Somutlaştırılmış görünüm (Üye 2 & Üye 3)
-│   └── V5__fonksiyon_tetikleyici.sql  # PL/pgSQL fonksiyonlar & tetikleyiciler (Üye 2)
+│   ├── V5__fonksiyon_tetikleyici.sql  # PL/pgSQL fonksiyonlar & tetikleyiciler (Üye 2)
+│   └── V6__m5_yildiz_sema.sql         # Modül M5 yıldız şema (dw), MERGE ETL ve analitik MV'ler
 ├── scripts/                           # Sentetik veri üretim betiği (Üye 2)
 ├── sorgular/                          # Q01_...sql – Q15_...sql (Üye 3)
 ├── tests/
