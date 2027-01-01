@@ -9,7 +9,12 @@ Demo, asıl `proje_s7` veritabanına dokunmaz; her seferinde sıfırdan kurulan 
 ## 1. Savunmadan önce (süreye dahil değil)
 
 1. `git pull origin main` ile son sürüm alınır.
-2. PostgreSQL sunucusunun çalıştığı kontrol edilir.
+2. PostgreSQL sunucusu başlatılır. Demo bilgisayarında servis olarak kurulu değildir, bilgisayar her açıldığında elle başlatılması gerekir:
+
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" -D "C:\pgdata18" -l "C:\Users\Public\pg_log.txt" start
+```
+
 3. M2 betiği için bir kez `pip install "psycopg[binary]"` çalıştırılır.
 4. PowerShell penceresi hazırlanır (ekran paylaşılmadan önce):
 
@@ -87,20 +92,64 @@ psql -d savunma_demo -v ON_ERROR_STOP=1 -f modul/m5_analitik/01_artimli_merge_te
 
 **Söylenecek:** Yeni rezervasyon olgu tablosuna bir satır ekliyor. Rezervasyon iptal edilince yeni satır açılmıyor, aynı satır 4087.50 TL ceza tutarıyla güncelleniyor.
 
-## 3. Aksilik olursa
+## 3. Canlı değişiklik provası (V8)
+
+Canlı değişiklikte teslim edilmiş `V` dosyalarına dokunulmaz, yeni bir göç dosyası eklenir. `V7` varyasyon kurallarına ayrıldığı için prova `V8` ile yapıldı.
+
+**Örnek kural:** Bir hizmet satırında en fazla 10 adet olabilir.
+
+1. `sql/V8__azami_adet.sql` dosyası oluşturulur:
+
+```sql
+ALTER TABLE rezervasyon_hizmet
+    ADD CONSTRAINT ck_rezervasyon_hizmet_azami_adet
+    CHECK (adet <= 10);
+```
+
+2. Göç çalıştırılır (`ALTER TABLE` görülmeli):
+
+```powershell
+psql -d savunma_demo -v ON_ERROR_STOP=1 -f sql/V8__azami_adet.sql
+```
+
+3. Olumlu test (`UPDATE 1` görülmeli):
+
+```powershell
+psql -d savunma_demo -c "BEGIN; UPDATE rezervasyon_hizmet SET adet = 10 WHERE rezervasyon_hizmet_id = 1; ROLLBACK;"
+```
+
+4. Olumsuz test (`ck_rezervasyon_hizmet_azami_adet` hatası görülmeli):
+
+```powershell
+psql -d savunma_demo -c "UPDATE rezervasyon_hizmet SET adet = 11 WHERE rezervasyon_hizmet_id = 1"
+```
+
+**Söylenecek:** Eski dosyaları değiştirmeden yeni bir göç dosyası ekledim. 10 kabul edildi, 11 reddedildi.
+
+Prova dosyası depoya eklenmez, provadan sonra silinir.
+
+## 4. Aksilik olursa
 
 | Sorun | Çözüm |
 | :--- | :--- |
-| `Connection refused` | PostgreSQL sunucusu kapalıdır, başlatılır. |
+| `Connection refused` | PostgreSQL sunucusu kapalıdır, 1. bölümdeki `pg_ctl ... start` komutuyla başlatılır. |
+| `relation ... does not exist` | Veritabanı boştur, `kur.sql` çalıştırılır. |
 | `password authentication failed` | `$env:PGPASSWORD = Read-Host "Parola"` yeniden çalıştırılır. |
 | M2 betiği çalışmıyor | `modul/m2_eszamanlilik/sonuclar/kilitlenme.md` gösterilir. |
 | M5 betiği çalışmıyor | `modul/m5_analitik/sonuclar/artimli_merge_testi.txt` gösterilir. |
 | Süre yetmiyor | Q10 atlanır, sorular bölümünde gösterilir. |
 
-## 4. Demodan sonra
+## 5. Demodan sonra
 
 M2 betiği kendi sonuç dosyasını yeniden yazar. Değişikliğin yanlışlıkla commit edilmemesi için geri alınır:
 
 ```powershell
 git restore modul/m2_eszamanlilik/sonuclar/kilitlenme.md
 ```
+
+## 6. Prova kaydı
+
+| Tarih | Ortam | Sonuç |
+| :--- | :--- | :--- |
+| 2027-01-01 | Windows, PostgreSQL 18.7 | Demo 4 dk 46 sn sürdü (sınır 5 dk). |
+| 2027-01-01 | Windows, PostgreSQL 18.7 | V8 canlı değişiklik provası: 10 adet kabul edildi, 11 adet reddedildi. |
